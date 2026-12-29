@@ -1,0 +1,69 @@
+/* Medidas e cores usadas no site inteiro. Quer mudar uma cor? Muda só aqui. */
+:root {
+  color-scheme: light;
+
+  /* Cores fixas, tiradas da Cogni */
+  --sky: #a9d8ff;        /* olhos */
+  --ink: #101418;        /* corpo */
+  --white: #ffffff;
+  --yellow: #ffc82e;     /* botões */
+
+  /* Cores que mudam com o tema. Aqui o claro, e no fim do arquivo o escuro */
+  --room: #eaf2f9;       /* fundo principal */
+  --room-soft: #ffffff;  /* fundo da parte Sobre */
+  --panel: #ffffff;
+  --text: #101418;
+  --muted: #44515c;
+  --line: #b9c8d4;
+  --link: #0a4f8f;
+  --button: #101418;
+  --button-text: #ffffff;
+  --button-hover: #2c3742;
+  --focus: #0a4f8f;
+
+  /* Cartazes, na cor dos botões */
+  --poster-yellow: #ffc82e;
+  --poster-green: #2fbf6b;
+  --poster-red: #d3222a;
+
+  --font-title: "Anybody", "Arial Black", sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --title-sm: 1.4rem;
+  --title-md: clamp(2.3rem, 1.2rem + 3.6vw, 5rem);
+  --title-lg: clamp(2.6rem, 0.9rem + 6.6vw, 8.5rem);
+  --title-xl: clamp(3.3rem, min(9.7vw, 18.5vh), 13.5rem);
+
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(5rem, 3rem + 7vw, 9.5rem);
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --page-max: 84rem;
+  --topbar: 4.25rem;
+  --cut: 0.9rem;         /* canto cortado, como a carcaça */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* O tema é escolhido no começo do index.html: o do aparelho ou o do botão do menu */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --room: #010205;
+  --room-soft: #080d13;
+  --panel: #10161d;
+  --text: #ffffff;
+  --muted: #b9c6d1;
+  --line: #2f3b46;
+  --link: #a9d8ff;
+  --button: #a9d8ff;
+  --button-text: #101418;
+  --button-hover: #ffffff;
+  --focus: #a9d8ff;
+  --poster-yellow: #3a2a02;
+  --poster-green: #0a3521;
+  --poster-red: #470b10;
+}

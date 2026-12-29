@@ -1,0 +1,245 @@
+.block {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter);
+}
+
+/* A Cogni de verdade, ainda na sala escura */
+.real { background: var(--room); }
+.cogni-real {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+}
+.cogni-text h2 { margin-bottom: var(--space-4); }
+.cogni-text p { max-width: 36rem; color: var(--muted); font-size: var(--text-lg); }
+
+.cogni-video {
+  justify-self: end;
+  width: min(100%, 23rem);
+  background: var(--panel);
+  clip-path: polygon(1.75rem 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%, 0 1.75rem);
+}
+.cogni-video video { width: 100%; }
+.video-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3.75rem;
+  border: 0;
+  background: var(--panel);
+  color: var(--text);
+  font: 700 1.05rem var(--font-text);
+  cursor: pointer;
+}
+.video-toggle:hover { color: var(--link); }
+.video-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: -6px; }
+.icon-play { fill: currentColor; }
+.icon-pause, .is-playing .icon-play { display: none; }
+.is-playing .icon-pause { display: block; }
+
+/* Fotos: todas com a mesma altura e menores que o arquivo original, para ficarem nítidas */
+.gallery-block { padding-block: 0 calc(var(--space-6) * 0.7); }
+.gallery-block h3 { margin-bottom: var(--space-3); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); letter-spacing: -0.03em; }
+.gallery {
+  display: grid;
+  /* A largura de cada coluna acompanha a proporção da foto */
+  grid-template-columns: 0.75fr 1.3333fr 0.75fr 0.75fr;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery figure { margin: 0; }
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--panel);
+  cursor: zoom-in;
+}
+.photo img { width: 100%; height: auto; transition: transform 500ms var(--ease-out); }
+.photo:hover img { transform: scale(1.03); }
+.gallery figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+
+.viewer {
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+}
+.viewer::backdrop { background: rgb(1 2 5 / 0.95); }
+.viewer figure { margin: 0; }
+.viewer img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 12rem); max-height: calc(100svh - 12rem); margin-inline: auto; }
+.viewer figcaption { margin-top: 0.9rem; text-align: center; }
+.viewer-actions { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; }
+.viewer-actions button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: #1b232b;
+  color: var(--white);
+  cursor: pointer;
+}
+.viewer-actions button:hover { background: var(--sky); color: var(--ink); }
+.viewer-actions button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; }
+
+/* Sites: um cartaz para cada, nas cores dos botões da Cogni */
+.sites { background: var(--poster-yellow); }
+.sites-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-3) var(--space-5);
+  padding-bottom: 0;
+}
+.sites-intro p { margin: 0; font-size: var(--text-lg); line-height: 1.5; }
+
+.poster .block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+}
+.poster h3 { font-size: var(--title-md); letter-spacing: -0.035em; line-height: 0.94; }
+.poster p { margin-block: var(--space-3); font-size: var(--text-lg); line-height: 1.5; }
+.poster img {
+  width: 100%;
+  clip-path: polygon(2rem 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%, 0 2rem);
+}
+/* No claro o cartaz é da cor do botão. No escuro a cor abaixa, e o título e o botão acendem */
+.sites h2, .poster h3 { color: var(--poster-title); }
+.sites, .poster { --poster-title: var(--ink); }
+.poster-yellow { background: var(--poster-yellow); }
+.poster-green { background: var(--poster-green); }
+.poster-red { --poster-title: var(--white); background: var(--poster-red); color: var(--white); }
+.poster .button { background: var(--ink); color: var(--white); }
+.poster .button:hover { background: #2c3742; }
+:root[data-theme="dark"] :is(.sites, .poster-yellow) { --poster-title: var(--yellow); }
+:root[data-theme="dark"] .poster-green { --poster-title: #4fdc8a; }
+:root[data-theme="dark"] .poster-red { --poster-title: #ff8a8e; }
+:root[data-theme="dark"] .poster .button { background: var(--poster-title); color: var(--ink); }
+:root[data-theme="dark"] .poster .button:hover { background: var(--white); }
+.poster-yellow .block { padding-top: var(--space-2); }
+
+/* Os cartazes se empilham só quando cabem inteiros na tela */
+@media (min-width: 56.25rem) and (min-height: 38rem) {
+  .poster { position: sticky; top: 0; display: grid; align-items: center; min-height: 100vh; }
+  .poster .block { width: 100%; padding-top: var(--topbar); }
+  .poster-yellow { align-items: start; }
+  /* O do meio inverte os lados, para os três não ficarem iguais */
+  .poster-green .block { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .poster-green img { order: -1; }
+}
+/* Navegando pelo teclado, os cartazes se soltam para nenhum cobrir o link escolhido */
+.sites.is-keyboard .poster { position: static; }
+
+/* Sobre: o título acompanha a leitura do lado esquerdo */
+.about-section { background: var(--room-soft); }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: var(--space-4) var(--space-5); }
+.about h2 { position: sticky; top: calc(var(--topbar) + 1.5rem); align-self: start; }
+.statement { margin-bottom: var(--space-3); font-weight: 600; font-size: clamp(1.45rem, 1rem + 1.5vw, 2.3rem); line-height: 1.28; letter-spacing: -0.012em; }
+.statement + p { font-size: var(--text-lg); }
+.facts { margin: var(--space-4) 0 0; border-bottom: 2px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.35rem var(--space-3); align-items: baseline; padding-block: 1.25rem; border-top: 2px solid var(--line); }
+.facts dt { font-family: var(--font-title); font-weight: 800; font-size: var(--title-sm); letter-spacing: -0.02em; }
+.facts dd { margin: 0; font-size: var(--text-lg); line-height: 1.45; }
+
+/* Contato: a página termina na tela da Cogni */
+.contact { display: grid; align-items: center; min-height: 100vh; min-height: 100svh; background: var(--room); }
+.contact .block { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: var(--space-4) var(--space-5); width: 100%; }
+.contact-screen {
+  overflow: hidden;
+  background: #05070a;
+  clip-path: polygon(2rem 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%, 0 2rem);
+}
+:root[data-theme="dark"] .contact-screen { background: #0b1118; }
+.contact-eyes { width: 72%; margin: 15% auto; overflow: visible; fill: var(--sky); }
+.contact-eyes g { transition: transform 240ms var(--ease-out); }
+.contact h2 { font-size: clamp(2.4rem, 1rem + 4.2vw, 5rem); }
+.contact h2 + p { margin-top: var(--space-3); max-width: 34rem; color: var(--muted); font-size: var(--text-lg); }
+
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-block: var(--space-4) var(--space-3);
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+}
+.email {
+  color: var(--link);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 0.6rem + 1.7vw, 2.1rem);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.email:hover { text-decoration: underline; }
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 8.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--link);
+  background: transparent;
+  color: var(--link);
+  font: 700 1rem var(--font-text);
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms;
+}
+.copy-email:hover { background: var(--link); color: var(--room); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0.25rem var(--space-3); margin: 0; }
+.contact-links a { display: grid; align-items: center; min-height: 2.75rem; font-weight: 700; }
+.contact-links a:hover { color: var(--link); }
+
+@media (max-width: 56.24rem) {
+  .cogni-real, .sites-intro, .poster .block, .about, .contact .block { grid-template-columns: minmax(0, 1fr); }
+  .about h2 { position: static; }
+  .contact-screen { order: -1; width: min(100%, 19rem); }
+  .cogni-video { justify-self: start; }
+  /* No celular as fotos viram uma fileira que passa com o dedo */
+  .gallery {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .gallery li { flex: none; scroll-snap-align: start; }
+  .gallery figure { width: min-content; }
+  .photo { width: auto; }
+  .photo img { width: auto; max-width: none; height: min(20rem, 62vw); }
+  .poster .block { gap: var(--space-4); padding-block: var(--space-5); }
+  /* Foto primeiro, para o cartaz chamar a atenção */
+  .poster img { order: -1; }
+}
+@media (max-width: 34rem) {
+  .facts div { grid-template-columns: minmax(0, 1fr); }
+}
+/* Celular deitado: texto e tela lado a lado */
+@media (max-height: 30rem) and (min-width: 36rem) {
+  .contact .block { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); padding-top: calc(var(--topbar) + 1rem); }
+  .contact-screen { order: 0; }
+}

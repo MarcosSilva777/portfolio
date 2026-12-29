@@ -1,0 +1,198 @@
+@font-face {
+  font-family: "Anybody";
+  src: url("../fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar) + 1rem);
+  scrollbar-color: var(--muted) var(--room);
+}
+
+body {
+  margin: 0;
+  background: var(--room);
+  color: var(--text);
+  font: 400 var(--text-md) / 1.6 var(--font-text);
+}
+
+::selection { background: var(--ink); color: var(--sky); }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--title-xl); line-height: 0.88; letter-spacing: -0.045em; }
+h2 { font-size: var(--title-lg); line-height: 1; letter-spacing: -0.04em; }
+h3 { font-size: var(--title-sm); letter-spacing: -0.02em; line-height: 1.1; }
+
+p { margin: 0 0 var(--space-2); text-wrap: pretty; }
+[hidden] { display: none !important; }
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+figure { margin: 0; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: var(--space-3) 0 0;
+}
+
+/* Botões com os cantos cortados, como as peças da Cogni */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.6rem;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: background-color 160ms, color 160ms;
+  border: 0;
+  cursor: pointer;
+}
+.button:hover { background: var(--button-hover); }
+.button:active { transform: translateY(1px); }
+.button-line { background: var(--white); color: var(--ink); }
+.button-line:hover { background: var(--sky); }
+/* O recorte esconderia o contorno de foco, então aqui ele vai por dentro */
+.button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -6rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+}
+.skip-link:focus { top: 1rem; }
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--topbar);
+  padding-inline: max(var(--gutter), (100vw - var(--page-max)) / 2 + var(--gutter));
+  pointer-events: none;
+}
+.topbar a { text-decoration: none; pointer-events: auto; }
+.topbar-name {
+  display: grid;
+  align-items: center;
+  min-height: 2.9rem;
+  padding-inline: 1.15rem;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  transition: opacity 200ms;
+}
+/* Na abertura o nome já está bem grande na página */
+.at-top .topbar-name { opacity: 0; pointer-events: none; }
+.at-top .topbar-name:focus-visible { opacity: 1; }
+
+.topbar-name, .topbar nav {
+  background: var(--ink);
+  color: var(--white);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.topbar nav { display: flex; }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.theme-toggle:hover { background: #2c3742; }
+.theme-toggle:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; }
+/* Mostra o ícone do tema para onde o clique leva */
+.theme-toggle .icon { width: 1.35rem; height: 1.35rem; }
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+.topbar nav a {
+  display: grid;
+  place-items: center;
+  min-height: 2.9rem;
+  padding-inline: 1.15rem;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 160ms, color 160ms;
+}
+.topbar nav a:hover { background: #2c3742; }
+.topbar nav a[aria-current] { background: var(--sky); color: var(--ink); }
+.topbar-name:focus-visible, .topbar nav a:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; }
+
+.topbar nav a[aria-current]:focus-visible { outline-color: var(--ink); }
+
+/* As seções já têm respiro no topo, então o menu leva até a borda delas */
+main > section[id] { scroll-margin-top: calc(-1 * (var(--topbar) + 1rem)); }
+
+@media (max-width: 45rem) {
+  .topbar { justify-content: center; }
+  .topbar-name { display: none; }
+  .topbar nav a { padding-inline: clamp(0.55rem, 2.6vw, 0.95rem); }
+  .theme-toggle { width: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Troca de tema: a página nova aparece por cima, dentro de um círculo que cresce */
+.is-changing-theme::view-transition-old(root) { animation: none; }
+.is-changing-theme::view-transition-new(root) { animation: light-up 650ms var(--ease-out); }
+@keyframes light-up {
+  from { clip-path: circle(0 at var(--light-x) var(--light-y)); }
+  to { clip-path: circle(var(--light-size) at var(--light-x) var(--light-y)); }
+}
+
+/* Só para leitor de tela */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
