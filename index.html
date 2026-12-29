@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="at-top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcos Vinícius da Silva, Técnico em Informática</title>
+  <meta name="description" content="Portfólio de Marcos Vinícius, técnico em informática pelo UNASP. Role a página e veja a Cogni, o robô do TCC, ser montada peça por peça.">
+  <meta property="og:title" content="Marcos Vinícius da Silva, Técnico em Informática">
+  <meta property="og:description" content="Role a página e veja a Cogni, o robô do meu TCC, ser montada peça por peça.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcos-silva-ti.vercel.app/">
+  <meta property="og:image" content="https://marcos-silva-ti.vercel.app/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marcos Vinícius ao lado da Cogni, o robô do TCC, em 3D">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://marcos-silva-ti.vercel.app/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Marcos Vinícius da Silva",
+    "jobTitle": "Técnico em Informática",
+    "alumniOf": { "@type": "EducationalOrganization", "name": "UNASP São Paulo" },
+    "sameAs": ["https://www.linkedin.com/in/marcos-vinicius-da-silva-a182b9395/", "https://github.com/MarcosSilva777"]
+  }
+  </script>
+  <meta name="theme-color" content="#eaf2f9">
+  <script>
+    // Define o tema antes de a página aparecer, para ela não piscar
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch {}
+      const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#010205" : "#eaf2f9";
+    })();
+  </script>
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone-celular.png">
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <script src="js/lib/three.bundle.js" defer></script>
+  <script src="js/cogni-textures.js" defer></script>
+  <script src="js/cogni-contact.js" defer></script>
+  <script src="js/cogni-face.js" defer></script>
+  <script src="js/cogni-model.js" defer></script>
+  <script src="js/cogni-scenes.js" defer></script>
+  <script src="js/cogni-light.js" defer></script>
+  <script src="js/cogni-labels.js" defer></script>
+  <script src="js/cogni-medals.js" defer></script>
+  <script src="js/cogni-stage.js" defer></script>
+  <script src="js/cogni-game.js" defer></script>
+  <script src="js/page.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#cogni">Pular a animação e ir para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="topbar-name" href="#inicio">Marcos Vinícius</a>
+    <nav aria-label="Seções do site">
+      <a href="#cogni" data-button="green">Cogni</a>
+      <a href="#sobre" data-button="yellow">Sobre</a>
+      <a href="#sites" data-button="blue">Sites</a>
+      <a href="#contato" data-button="red">Contato</a>
+      <button type="button" class="theme-toggle" aria-label="Mudar para o tema claro">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- O filme: a Cogni fica presa na tela e os textos passam por cima. As cenas estão no js/cogni-scenes.js -->
+    <div class="stage" id="inicio">
+      <div class="stage-track"><div class="stage-canvas">
+        <img class="stage-fallback fallback-dark" src="img/cogni-3d.webp" width="1600" height="900" loading="lazy" alt="Cogni em 3D no escuro: robô preto e branco, com os olhos azuis acesos na tela e quatro botões coloridos no peito">
+        <img class="stage-fallback fallback-light" src="img/cogni-3d-claro.webp" width="1600" height="900" loading="lazy" alt="Cogni em 3D num estúdio claro: robô preto e branco, com olhos azuis na tela e quatro botões coloridos no peito">
+      </div></div>
+
+      <section class="step hero">
+        <div class="caption">
+          <h1>Marcos Vinícius</h1>
+          <div class="hero-row">
+            <p class="lead">Sou técnico em informática, tenho 18 anos e moro em Itapecerica da Serra (SP). Procuro vaga de Jovem Aprendiz em TI. Este é o robô do meu TCC.</p>
+            <p class="actions">
+              <a class="button" href="#contato">Falar comigo</a>
+              <a class="button button-line" href="curriculo-marcos-vinicius.pdf" download>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+                Baixar currículo
+              </a>
+            </p>
+          </div>
+          <a class="scroll-hint" href="#pecas">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            Role para ver a montagem
+          </a>
+        </div>
+      </section>
+
+      <section class="step" id="pecas">
+        <div class="caption">
+          <h2>Tudo começa solto</h2>
+          <p>A Cogni é o robô do meu TCC. Ela conversa por voz com crianças e ajuda nos estudos. Fizemos em cinco pessoas, e a minha parte foi a montagem eletrônica, com ajuda do pessoal.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="caption">
+          <h3>Os botões e a placa</h3>
+          <p>São quatro botões, um de cada cor. Eles são ligados na placa, uma ESP32, que controla o robô.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="caption">
+          <h3>A voz</h3>
+          <p>Ela fala por este alto-falante. Na tampa da frente tem um monte de furinhos para o som passar.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="caption">
+          <h3>A tela liga</h3>
+          <p>É uma tela OLED pequena, e é nela que aparecem os olhos. Quatro fios ligam a tela na placa.</p>
+        </div>
+      </section>
+
+      <!-- Espaço para a montagem acontecer sem texto na frente -->
+      <div class="step step-assembly"></div>
+
+      <section class="step step-bright">
+        <div class="caption">
+          <div class="awards-view">
+            <h3>Os prêmios do grupo</h3>
+            <ul class="awards">
+              <li><strong>Nota 10</strong> na banca do TCC</li>
+              <li><strong>1º lugar</strong> na Tech Week UNASP 2026</li>
+              <li><strong>3º lugar</strong> em Tecnologia no III SIPIC, simpósio de pré-iniciação científica do UNASP</li>
+            </ul>
+            <button type="button" class="button game-play">Jogar com a Cogni</button>
+          </div>
+
+          <div class="game" hidden>
+            <h3>Jogo da memória</h3>
+            <p>A Cogni pisca os botões numa ordem. Repita a ordem clicando nela, aqui embaixo ou nas teclas 1 a 4.</p>
+            <p class="game-status" role="status" tabindex="-1"></p>
+            <div class="game-pads">
+              <button type="button" data-pad="green">Verde</button>
+              <button type="button" data-pad="yellow">Amarelo</button>
+              <button type="button" data-pad="blue">Azul</button>
+              <button type="button" data-pad="red">Vermelho</button>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="button game-again" hidden>Jogar de novo</button>
+              <button type="button" class="game-link game-sound" aria-pressed="false">Som</button>
+              <button type="button" class="game-link game-close">Sair do jogo</button>
+              <span class="game-best"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="real" id="cogni">
+      <div class="block cogni-real">
+        <div class="cogni-text">
+          <h2>A Cogni de verdade</h2>
+          <p>Além da montagem, participei do design do site da Cogni, no Figma. A carcaça é de madeira e quem fez foi o avô do Nicolas, do nosso grupo. O trabalho também virou artigo no III SIPIC.</p>
+          <p>Este portfólio e o robô em 3D eu fiz com ajuda de IA, a partir das fotos dela.</p>
+          <p class="actions">
+            <a class="button" href="https://cogniapp.vercel.app">Abrir o site da Cogni</a>
+            <a class="button button-line" href="https://eventos.unasp.edu.br/anais/sipic2026/1885835">Ler o artigo</a>
+          </p>
+        </div>
+
+        <figure class="cogni-video">
+          <video src="video/cogni-funcionando.mp4" poster="img/cogni-video.webp" width="478" height="600" muted loop playsinline preload="none" aria-label="Vídeo sem som da Cogni ligada, com os olhos se mexendo na tela"></video>
+          <button type="button" class="video-toggle">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <span>Ver a Cogni funcionando</span>
+          </button>
+        </figure>
+      </div>
+
+      <div class="block gallery-block">
+        <h3>Da carcaça às medalhas</h3>
+        <ul class="gallery" aria-label="Fotos da Cogni">
+          <li>
+            <figure>
+              <button type="button" class="photo" aria-label="Ampliar foto: A carcaça, antes da pintura.">
+                <img src="img/cogni-carcaca.webp" width="690" height="920" loading="lazy" alt="Carcaça de madeira do robô, ainda sem pintura, com os furos do alto-falante e dos botões">
+              </button>
+              <figcaption>A carcaça, antes da pintura.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <button type="button" class="photo" aria-label="Ampliar foto: Tela, alto-falante, botões e placa, tudo ligado fora do robô.">
+                <img src="img/cogni-fiacao.webp" width="1280" height="960" loading="lazy" alt="Tela, alto-falante, quatro botões coloridos e placas ligados por fios em cima de uma mesa">
+              </button>
+              <figcaption>Tela, alto-falante, botões e placa, tudo ligado fora do robô.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <button type="button" class="photo" aria-label="Ampliar foto: Pronta, com as duas medalhas.">
+                <img src="img/cogni-pronta.webp" width="780" height="1040" loading="lazy" alt="Cogni pronta, pintada de preto e branco, com duas medalhas penduradas">
+              </button>
+              <figcaption>Pronta, com as duas medalhas.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <button type="button" class="photo" aria-label="Ampliar foto: As medalhas da Tech Week e do SIPIC.">
+                <img src="img/cogni-medalhas.webp" width="645" height="860" loading="lazy" alt="Mão segurando duas medalhas: 1º lugar da Tech Week UNASP 2026 e III SIPIC 2026">
+              </button>
+              <figcaption>As medalhas da Tech Week e do SIPIC.</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+
+      <dialog class="viewer" aria-label="Foto ampliada">
+        <figure>
+          <img src="data:," alt="">
+          <figcaption aria-live="polite"></figcaption>
+        </figure>
+        <div class="viewer-actions">
+          <button type="button" data-step="-1" aria-label="Foto anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-step="1" aria-label="Próxima foto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" data-close aria-label="Fechar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="block about">
+        <h2>Sobre mim</h2>
+        <div>
+          <p class="statement">Gosto de hardware, sites e jogos. Em casa, sou eu quem formata os celulares e ajuda a família quando algo dá problema.</p>
+          <p>Quero aprender JavaScript e fazer faculdade de Engenharia de Software.</p>
+
+          <dl class="facts">
+            <div><dt>Formação</dt><dd>Técnico em Informática integrado ao Ensino Médio, UNASP São Paulo. Concluído em dezembro de 2026.</dd></div>
+            <div><dt>Hardware</dt><dd>Montagem e soldagem de componentes eletrônicos. Formatação de celulares.</dd></div>
+            <div><dt>Web e design</dt><dd>HTML e CSS no nível básico. Figma.</dd></div>
+            <div><dt>Idiomas</dt><dd>Inglês intermediário e espanhol básico.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cada site é um cartaz na cor de um botão da Cogni. No computador, um passa por cima do outro -->
+    <section class="sites" id="sites">
+      <div class="block sites-intro">
+        <h2>Sites de fã</h2>
+        <p>São sobre coisas que eu curto. Fiz com ajuda de IA. Ainda estou no básico de HTML e CSS.</p>
+      </div>
+
+      <article class="poster poster-yellow">
+        <div class="block">
+          <div class="poster-text">
+            <h3>Porsche 911 GT3 RS</h3>
+            <p>Ficha do carro, galeria e um configurador para trocar a cor.</p>
+            <a class="button" href="https://marcos-gt3rs.vercel.app">Abrir o site do Porsche</a>
+          </div>
+          <img src="img/site-gt3rs.webp" width="1100" height="688" loading="lazy" alt="Tela inicial do site, com o carro ao pôr do sol">
+        </div>
+      </article>
+
+      <article class="poster poster-green">
+        <div class="block">
+          <div class="poster-text">
+            <h3>The Last of Us</h3>
+            <p>Personagens, mapa interativo e um quiz sobre os dois jogos.</p>
+            <a class="button" href="https://marcos-tlou.vercel.app">Abrir o site do jogo</a>
+          </div>
+          <img src="img/site-tlou.webp" width="1100" height="688" loading="lazy" alt="Tela inicial do site, com Ellie e Joel">
+        </div>
+      </article>
+
+      <article class="poster poster-red">
+        <div class="block">
+          <div class="poster-text">
+            <h3>Fórmula 1</h3>
+            <p>Calendário, pilotos e classificação da temporada.</p>
+            <a class="button" href="https://marcos-f1.vercel.app">Abrir o site de F1</a>
+          </div>
+          <img src="img/site-f1.webp" width="1100" height="688" loading="lazy" alt="Tela inicial do site, em vermelho e azul-escuro">
+        </div>
+      </article>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="block">
+        <div class="contact-text">
+          <h2>Tem uma vaga?<br>Me chama.</h2>
+          <p>Procuro vaga de Jovem Aprendiz em TI. Me manda um e-mail.</p>
+
+          <div class="email-row">
+            <a class="email" href="mailto:silva.v.marcos77@gmail.com">silva.v.marcos77@gmail.com</a>
+            <button type="button" class="copy-email" data-email="silva.v.marcos77@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg>
+              <span>Copiar</span>
+            </button>
+            <span class="visually-hidden copy-status" role="status"></span>
+          </div>
+
+          <p class="contact-links">
+            <a href="https://www.linkedin.com/in/marcos-vinicius-da-silva-a182b9395/">LinkedIn</a>
+            <a href="https://github.com/MarcosSilva777">GitHub</a>
+            <a href="curriculo-marcos-vinicius.pdf" download>Currículo em PDF</a>
+          </p>
+        </div>
+        <div class="contact-screen">
+          <svg class="contact-eyes" viewBox="0 0 142 84" aria-hidden="true"><g><path d="M0 80V32a28 28 0 0 1 56 0v48q-28-16-56 0z"/><path d="M86 80V32a28 28 0 0 1 56 0v48q-28-16-56 0z"/></g></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
